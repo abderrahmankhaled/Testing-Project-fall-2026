@@ -1,3 +1,5 @@
+package app;
+
 public class Account {
     private double balance;
     private String status; // "Verified", "Suspended", "Closed"
