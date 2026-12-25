@@ -1,3 +1,4 @@
+import app.Account;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -16,7 +17,7 @@ class AccountStateTest {
     // not implemented in sample Account.java 
     
     // ST05: Unverified -> Deposit(100) / Withdraw(50) should fail
-    //should fail
+    //
     @Test
     void st05_unverified_depositAndWithdraw_shouldFail() {
         Account acc = new Account(100.0, "Unverified");
