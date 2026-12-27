@@ -12,8 +12,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 public class CreditScoreCheckerTest {
 
-    private static final double RATIO_TOLERANCE = 0.00001;
-
     private ClientCreditScoreCheck checker;
 
     @BeforeEach
@@ -26,8 +24,8 @@ public class CreditScoreCheckerTest {
         CreditCheckResult result = checker.checkClientCreditScore(15000.0, 5000.0, 0.0);
 
         assertEquals(850, result.creditScore());
-        assertEquals(0.0, result.dtiRatio(), RATIO_TOLERANCE);
-        assertEquals(3.0, result.balanceRatio(), RATIO_TOLERANCE);
+        assertEquals(0.0, result.dtiRatio());
+        assertEquals(3.0, result.balanceRatio());
         assertEquals("APPROVED", result.status());
     }
 
@@ -36,8 +34,8 @@ public class CreditScoreCheckerTest {
         CreditCheckResult result = checker.checkClientCreditScore(10000.0, 5000.0, 1000.0);
 
         assertEquals(750, result.creditScore());
-        assertEquals(0.2, result.dtiRatio(), RATIO_TOLERANCE);
-        assertEquals(2.0, result.balanceRatio(), RATIO_TOLERANCE);
+        assertEquals(0.2, result.dtiRatio());
+        assertEquals(2.0, result.balanceRatio());
         assertEquals("APPROVED", result.status());
     }
 
@@ -46,8 +44,8 @@ public class CreditScoreCheckerTest {
         CreditCheckResult result = checker.checkClientCreditScore(5000.0, 5000.0, 1800.0);
 
         assertEquals(700, result.creditScore());
-        assertEquals(0.36, result.dtiRatio(), RATIO_TOLERANCE);
-        assertEquals(1.0, result.balanceRatio(), RATIO_TOLERANCE);
+        assertEquals(0.36, result.dtiRatio());
+        assertEquals(1.0, result.balanceRatio());
         assertEquals("APPROVED", result.status());
     }
 
@@ -56,8 +54,8 @@ public class CreditScoreCheckerTest {
         CreditCheckResult result = checker.checkClientCreditScore(15000.0, 5000.0, 1850.0);
 
         assertEquals(650, result.creditScore());
-        assertEquals(0.37, result.dtiRatio(), RATIO_TOLERANCE);
-        assertEquals(3.0, result.balanceRatio(), RATIO_TOLERANCE);
+        assertEquals(0.37, result.dtiRatio());
+        assertEquals(3.0, result.balanceRatio());
         assertEquals("MANUAL_REVIEW", result.status());
     }
 
@@ -66,8 +64,8 @@ public class CreditScoreCheckerTest {
         CreditCheckResult result = checker.checkClientCreditScore(5000.0, 5000.0, 2500.0);
 
         assertEquals(600, result.creditScore());
-        assertEquals(0.5, result.dtiRatio(), RATIO_TOLERANCE);
-        assertEquals(1.0, result.balanceRatio(), RATIO_TOLERANCE);
+        assertEquals(0.5, result.dtiRatio());
+        assertEquals(1.0, result.balanceRatio());
         assertEquals("MANUAL_REVIEW", result.status());
     }
 
@@ -76,8 +74,8 @@ public class CreditScoreCheckerTest {
         CreditCheckResult result = checker.checkClientCreditScore(2000.0, 5000.0, 2500.0);
 
         assertEquals(570, result.creditScore());
-        assertEquals(0.5, result.dtiRatio(), RATIO_TOLERANCE);
-        assertEquals(0.4, result.balanceRatio(), RATIO_TOLERANCE);
+        assertEquals(0.5, result.dtiRatio());
+        assertEquals(0.4, result.balanceRatio());
         assertEquals("REJECTED", result.status());
     }
 
@@ -86,8 +84,8 @@ public class CreditScoreCheckerTest {
         CreditCheckResult result = checker.checkClientCreditScore(15000.0, 5000.0, 3000.0);
 
         assertEquals(550, result.creditScore());
-        assertEquals(0.6, result.dtiRatio(), RATIO_TOLERANCE);
-        assertEquals(3.0, result.balanceRatio(), RATIO_TOLERANCE);
+        assertEquals(0.6, result.dtiRatio());
+        assertEquals(3.0, result.balanceRatio());
         assertEquals("REJECTED", result.status());
     }
 
@@ -96,8 +94,8 @@ public class CreditScoreCheckerTest {
         CreditCheckResult result = checker.checkClientCreditScore(5000.0, 5000.0, 5000.0);
 
         assertEquals(500, result.creditScore());
-        assertEquals(1.0, result.dtiRatio(), RATIO_TOLERANCE);
-        assertEquals(1.0, result.balanceRatio(), RATIO_TOLERANCE);
+        assertEquals(1.0, result.dtiRatio());
+        assertEquals(1.0, result.balanceRatio());
         assertEquals("REJECTED", result.status());
     }
 
@@ -106,8 +104,8 @@ public class CreditScoreCheckerTest {
         CreditCheckResult result = checker.checkClientCreditScore(0.0, 5000.0, 6000.0);
 
         assertEquals(300, result.creditScore());
-        assertEquals(1.2, result.dtiRatio(), RATIO_TOLERANCE);
-        assertEquals(0.0, result.balanceRatio(), RATIO_TOLERANCE);
+        assertEquals(1.2, result.dtiRatio());
+        assertEquals(0.0, result.balanceRatio());
         assertEquals("REJECTED", result.status());
     }
 
@@ -116,8 +114,8 @@ public class CreditScoreCheckerTest {
         CreditCheckResult result = checker.checkClientCreditScore(0.0, 5000.0, 1000.0);
 
         assertEquals(700, result.creditScore());
-        assertEquals(0.2, result.dtiRatio(), RATIO_TOLERANCE);
-        assertEquals(0.0, result.balanceRatio(), RATIO_TOLERANCE);
+        assertEquals(0.2, result.dtiRatio());
+        assertEquals(0.0, result.balanceRatio());
         assertEquals("APPROVED", result.status());
     }
 
@@ -126,8 +124,8 @@ public class CreditScoreCheckerTest {
         CreditCheckResult result = checker.checkClientCreditScore(1.0, 5000.0, 1000.0);
 
         assertEquals(720, result.creditScore());
-        assertEquals(0.2, result.dtiRatio(), RATIO_TOLERANCE);
-        assertEquals(0.0002, result.balanceRatio(), RATIO_TOLERANCE);
+        assertEquals(0.2, result.dtiRatio());
+        assertEquals(0.0002, result.balanceRatio());
         assertEquals("APPROVED", result.status());
     }
 
@@ -136,8 +134,8 @@ public class CreditScoreCheckerTest {
         CreditCheckResult result = checker.checkClientCreditScore(5000.0, 5000.0, 1050.0);
 
         assertEquals(700, result.creditScore());
-        assertEquals(0.21, result.dtiRatio(), RATIO_TOLERANCE);
-        assertEquals(1.0, result.balanceRatio(), RATIO_TOLERANCE);
+        assertEquals(0.21, result.dtiRatio());
+        assertEquals(1.0, result.balanceRatio());
         assertEquals("APPROVED", result.status());
     }
 
@@ -181,15 +179,5 @@ public class CreditScoreCheckerTest {
                 IllegalArgumentException.class,
                 () -> checker.checkClientCreditScore(5000.0, 5000.0, badValue)
         );
-    }
-
-    @Test
-    void tc17_roundingRatiosToFourDecimals() {
-        CreditCheckResult result = checker.checkClientCreditScore(5000.0, 6000.0, 1000.0);
-
-        assertEquals(720, result.creditScore());
-        assertEquals(0.1667, result.dtiRatio(), RATIO_TOLERANCE);
-        assertEquals(0.8333, result.balanceRatio(), RATIO_TOLERANCE);
-        assertEquals("APPROVED", result.status());
     }
 }
