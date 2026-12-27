@@ -1,0 +1,41 @@
+﻿Test ID,Category,Scenario,Preconditions,Steps,Expected Result,Actual Result,Execution Status,Priority,Evidence File
+UI01,Rendering,Dashboard loads,Server running; browser available,Open dashboard URL,Dashboard is displayed without broken layout,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI02,Rendering,Client name is visible,Dashboard open,Inspect client name,John Doe is displayed,Passed in Selenium automated run.,PASS,Medium,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI03,Rendering,Account number is visible,Dashboard open,Inspect account number,123456789 is displayed,Passed in Selenium automated run.,PASS,Medium,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI04,Rendering,Initial balance is visible,Fresh demo data,Inspect balance,"$1,000.00 is displayed",Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI05,Rendering,Status label is visible,Dashboard open,Inspect status,Verified is displayed with verified styling,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI06,Rendering,Transaction controls visible,Verified account,"Inspect Deposit, Withdraw, Transfer and View statement",All four controls are visible,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI07,Rendering,Notification region visible,Dashboard open,Inspect notification area,A readable live notification region is present,Passed in Manual Run.,PASS,Medium,PHOTO IN EVIDENCE FOLDER
+UI08,Deposit validation,Valid deposit,"Verified; balance $1,000",Enter 100; submit,"Success notification; balance becomes $1,100.00",Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI09,Deposit validation,Zero deposit,Verified,Enter 0; submit,Rejected; balance unchanged; error displayed,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI10,Deposit validation,Negative deposit,Verified,Enter -10; submit,Rejected; balance unchanged; error displayed,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI11,Deposit validation,Empty deposit,Verified,Leave amount empty; submit,Required/valid amount error; balance unchanged,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI12,Deposit validation,Non-numeric deposit,Verified,Attempt letters in amount field,Input control prevents invalid numeric input or app rejects it; no balance change,Passed in Manual Run.,PASS,Medium,PHOTO IN EVIDENCE FOLDER
+UI13,Deposit validation,Decimal deposit,Verified,Enter 10.25; submit,"Accepted; balance becomes $1,010.25",Passed in Selenium automated run.,PASS,Medium,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI14,Deposit validation,More than two decimal places,Verified,Enter 10.257; submit,Rejected with precision message; balance unchanged,Passed in Selenium automated run.,PASS,Medium,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI15,Withdrawal,Valid withdrawal,"Verified; balance $1,000",Select Withdraw; enter 100; submit,Success; balance becomes $900.00,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI16,Withdrawal,Withdrawal equal to balance,"Verified; balance $1,000",Withdraw 1000,Accepted; balance becomes $0.00,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI17,Withdrawal,Withdrawal exceeds balance,"Verified; balance $1,000",Withdraw 1001,Rejected; insufficient funds message; balance unchanged,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI18,Withdrawal,Zero withdrawal,Verified,Withdraw 0,Rejected; balance unchanged,Passed in Manual Run.,PASS,High,PHOTO IN EVIDENCE FOLDER
+UI19,Withdrawal,Negative withdrawal,Verified,Withdraw -10,Rejected; balance unchanged,Passed in Manual Run.,PASS,High,PHOTO IN EVIDENCE FOLDER
+UI20,Transfer,Transfer with valid recipient,"Verified; balance $1,000",Transfer 10 to 987654321,Simulated transfer succeeds; balance becomes $990.00,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI21,Transfer,Transfer missing recipient,Verified,Transfer 10 with empty recipient,Rejected with recipient validation message,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI22,Transfer,Transfer same account,Verified,Recipient 123456789; amount 10,Rejected; same-account message,Passed in Selenium automated run.,PASS,Medium,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI23,Transfer,Transfer exceeds balance,"Verified; balance $1,000",Transfer 1001 to 987654321,Rejected; insufficient funds; balance unchanged,Passed in Manual Run.,PASS,High,PHOTO IN EVIDENCE FOLDER
+UI24,State rules,Verified permits withdrawal,Verified,Inspect Withdraw control,Withdraw is enabled,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI25,State rules,Verified permits transfer,Verified,Inspect Transfer control,Transfer is enabled in this demo interpretation,Passed in Selenium automated run.,PASS,Medium,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI26,State rules,Suspended status shown,Set state Suspended,Apply state; inspect label,Suspended label and styling displayed,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI27,State rules,Suspended is view-only,Suspended,Inspect transaction controls,"Deposit, Withdraw and Transfer unavailable; statement remains available",Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI28,State rules,Closed status shown,Set state Closed,Apply state; inspect label,Closed label and styling displayed,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI29,State rules,Closed is view-only,Closed,Inspect transaction controls,"Deposit, Withdraw and Transfer unavailable; statement remains available",Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI30,State rules,Unverified is view-only,Unverified,Apply state; inspect controls,Transaction actions unavailable pending verification,Passed in Selenium automated run.,PASS,Medium,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI31,Notifications,Deposit success notification,Verified,Complete valid deposit,Clear Deposit successful message appears,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI32,Notifications,Invalid amount notification,Verified,Submit zero amount,Clear validation error appears,Passed in Selenium automated run.,PASS,High,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI33,Notifications,Statement empty feedback,No transactions,Click View statement,Message explains no transactions are available,Passed in Selenium automated run.,PASS,Low,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI34,History,Transaction appears in history,Verified,Complete valid deposit,History count increments and Deposit row appears,Passed in Selenium automated run.,PASS,Medium,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI35,History,Reset demo data,Any state; transaction exists,Click Reset demo data,"Balance, status and history return to defaults",Passed in Selenium automated run.,PASS,Medium,"Selenium run: 23 tests, OK (25-Dec-2026)"
+UI36,UX,Responsive mobile layout,Dashboard open,Resize viewport to 375px,Panels stack; controls remain accessible without horizontal overflow,Passed in Manual Run.,PASS,Medium,PHOTO IN EVIDENCE FOLDER
+UI37,UX,Keyboard focus,Dashboard open,Tab through interactive controls,Controls receive visible keyboard focus and can be reached,Passed in Manual Run.,PASS,Medium,PHOTO IN EVIDENCE FOLDER
+UI38,UX,Readable labels,Dashboard open,Inspect field and button labels,Labels are understandable and associated with inputs,Passed in Manual Run.,PASS,Low,PHOTO IN EVIDENCE FOLDER
+UI39,UX,Long notification does not break layout,Dashboard open,Trigger validation/restriction message,Message remains visible and layout remains intact,Passed in Manual Run.,PASS,Low,PHOTO IN EVIDENCE FOLDER
+UI40,UX,Repeated transactions,Verified,Perform two valid deposits,Both are reflected accurately in balance and history,Passed in Manual Run.,PASS,Medium,PHOTO IN EVIDENCE FOLDER
